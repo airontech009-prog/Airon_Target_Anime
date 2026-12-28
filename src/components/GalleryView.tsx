@@ -11,9 +11,10 @@ import {
   ChevronRight,
   ListChecks,
   ImageOff,
+  Plus,
 } from "lucide-react";
 import {
-  ANIME_LIST,
+  AnimeItem,
   GALLERY_GENRES,
   GalleryGenre,
 } from "../data/anime";
@@ -21,10 +22,16 @@ import { PosterImage } from "./PosterImage";
 import { JourneyMapGrid } from "./JourneyMapGrid";
 
 interface GalleryViewProps {
+  animeList: AnimeItem[];
   onOpenInWatchlist: (animeId: number) => void;
+  onOpenAddModal: () => void;
 }
 
-export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
+export function GalleryView({
+  animeList,
+  onOpenInWatchlist,
+  onOpenAddModal,
+}: GalleryViewProps) {
   const [activeGenre, setActiveGenre] = useState<GalleryGenre>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [showMap, setShowMap] = useState(false);
@@ -32,7 +39,7 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return ANIME_LIST.filter((p) => {
+    return animeList.filter((p) => {
       const matchesGenre =
         activeGenre === "all" || p.galleryGenres.includes(activeGenre);
       const matchesSearch =
@@ -42,32 +49,32 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
         p.galleryGenres.some((g) => g.toLowerCase().includes(q));
       return matchesGenre && matchesSearch;
     });
-  }, [activeGenre, searchQuery]);
+  }, [animeList, activeGenre, searchQuery]);
 
   const activePoster =
-    activeModalIndex !== null ? ANIME_LIST[activeModalIndex] : null;
+    activeModalIndex !== null ? animeList[activeModalIndex] : null;
 
   useEffect(() => {
     if (activeModalIndex === null) return;
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setActiveModalIndex(null);
-      } else if (e.key === "ArrowLeft") {
+      } else if (e.key === "ArrowLeft" && animeList.length > 0) {
         setActiveModalIndex((idx) =>
-          idx === null ? null : (idx - 1 + ANIME_LIST.length) % ANIME_LIST.length
+          idx === null ? null : (idx - 1 + animeList.length) % animeList.length
         );
-      } else if (e.key === "ArrowRight") {
+      } else if (e.key === "ArrowRight" && animeList.length > 0) {
         setActiveModalIndex((idx) =>
-          idx === null ? null : (idx + 1) % ANIME_LIST.length
+          idx === null ? null : (idx + 1) % animeList.length
         );
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeModalIndex]);
+  }, [activeModalIndex, animeList.length]);
 
   function openLightbox(id: number) {
-    const idx = ANIME_LIST.findIndex((p) => p.id === id);
+    const idx = animeList.findIndex((p) => p.id === id);
     if (idx !== -1) setActiveModalIndex(idx);
   }
 
@@ -78,7 +85,7 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
         <div className="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-primary">
           <Images className="w-4 h-4" aria-hidden="true" />
           <span className="font-label text-label-sm">
-            14 Curated Posters · Visual Archive
+            {animeList.length} Curated Posters · Visual Archive
           </span>
         </div>
 
@@ -104,7 +111,7 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
           {GALLERY_GENRES.map((genre) => {
             const active = activeGenre === genre;
             const label =
-              genre === "all" ? `All (${ANIME_LIST.length})` : genre;
+              genre === "all" ? `All (${animeList.length})` : genre;
             return (
               <button
                 key={genre}
@@ -142,6 +149,15 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
 
           <button
             type="button"
+            onClick={onOpenAddModal}
+            className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Plus className="w-4 h-4" aria-hidden="true" />
+            <span>Add Target</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowMap((v) => !v)}
             aria-expanded={showMap}
             className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-secondary text-secondary hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change cursor-pointer whitespace-nowrap shrink-0"
@@ -162,7 +178,7 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
                 aria-hidden="true"
               />
               <h2 className="font-title text-title-md text-on-surface">
-                Complete 2×7 Anime Journey Poster Map
+                Complete Anime Journey Poster Map
               </h2>
             </div>
             <button
@@ -174,7 +190,7 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
               <span>Hide Map</span>
             </button>
           </div>
-          <JourneyMapGrid onSelectAnime={openLightbox} />
+          <JourneyMapGrid animeList={animeList} onSelectAnime={openLightbox} />
         </section>
       )}
 
@@ -182,7 +198,7 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
       <main className="flex flex-col gap-gutter-md">
         <div className="flex items-center justify-between gap-gutter-sm">
           <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
-            Showing {filtered.length} of {ANIME_LIST.length} posters
+            Showing {filtered.length} of {animeList.length} posters
           </p>
         </div>
 
@@ -194,7 +210,7 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
                 No posters match your filter
               </p>
               <p className="font-body text-body-sm text-on-surface-variant">
-                Try clearing your search or selecting All ({ANIME_LIST.length}).
+                Try clearing your search or selecting All ({animeList.length}).
               </p>
             </div>
           ) : (
@@ -219,7 +235,10 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
                   <div className="poster-scrim absolute inset-0 flex flex-col justify-between p-gutter-md">
                     <div className="flex items-center justify-between gap-gutter-xs">
                       <span className="px-gutter-sm py-0.5 rounded-full bg-surface-container-high/90 border border-outline-variant text-on-surface font-label text-label-sm tabular-nums">
-                        #{String(item.id).padStart(2, "0")}
+                        #
+                        {String(
+                          animeList.findIndex((a) => a.id === item.id) + 1
+                        ).padStart(2, "0")}
                       </span>
                       <span className="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-container-high/90 border border-secondary text-secondary font-label text-label-sm tabular-nums">
                         <Star
@@ -342,8 +361,8 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
                     type="button"
                     onClick={() =>
                       setActiveModalIndex(
-                        (activeModalIndex! - 1 + ANIME_LIST.length) %
-                          ANIME_LIST.length
+                        (activeModalIndex! - 1 + animeList.length) %
+                          animeList.length
                       )
                     }
                     className="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg cursor-pointer"
@@ -355,7 +374,7 @@ export function GalleryView({ onOpenInWatchlist }: GalleryViewProps) {
                     type="button"
                     onClick={() =>
                       setActiveModalIndex(
-                        (activeModalIndex! + 1) % ANIME_LIST.length
+                        (activeModalIndex! + 1) % animeList.length
                       )
                     }
                     className="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg cursor-pointer"

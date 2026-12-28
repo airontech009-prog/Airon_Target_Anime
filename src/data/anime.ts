@@ -27,6 +27,8 @@ export interface AnimeItem {
   trailerId: string;
   highlight: string;
   synopsis: string;
+  malId?: number;
+  isCustom?: boolean;
 }
 
 export const AIRON_POSTER_IMAGE =
@@ -284,9 +286,26 @@ export const ANIME_LIST: AnimeItem[] = [
 ];
 
 export const STORAGE_KEY = "my_anime_journey_completed_v1";
+export const CUSTOM_ANIME_STORAGE_KEY = "my_anime_journey_custom_v1";
+export const REMOVED_IDS_STORAGE_KEY = "my_anime_journey_removed_v1";
+
+export function extractYouTubeId(input: string): string {
+  const trimmed = input.trim();
+  if (!trimmed) return "";
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+  const watchMatch = trimmed.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+  if (watchMatch) return watchMatch[1];
+  const shortMatch = trimmed.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+  if (shortMatch) return shortMatch[1];
+  const embedMatch = trimmed.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+  if (embedMatch) return embedMatch[1];
+  return "";
+}
 
 export function getYouTubeWatchUrl(anime: AnimeItem) {
-  return `https://www.youtube.com/watch?v=${anime.trailerId}`;
+  return anime.trailerId
+    ? `https://www.youtube.com/watch?v=${anime.trailerId}`
+    : getYouTubeSearchUrl(anime);
 }
 
 export function getYouTubeSearchUrl(anime: AnimeItem) {
@@ -296,15 +315,18 @@ export function getYouTubeSearchUrl(anime: AnimeItem) {
 }
 
 export function getYouTubeEmbedUrl(anime: AnimeItem, muted = false) {
+  if (!anime.trailerId) return "";
   return `https://www.youtube-nocookie.com/embed/${anime.trailerId}?autoplay=1&mute=${
     muted ? 1 : 0
   }&rel=0&playsinline=1`;
 }
 
-export function getRankLabel(count: number) {
-  if (count === ANIME_LIST.length) return "Rank: Ultimate Anime Fan";
-  if (count >= 10) return "Rank: Shonen Master";
-  if (count >= 5) return "Rank: Rising Otaku";
+export function getRankLabel(count: number, total: number = ANIME_LIST.length) {
+  if (total === 0) return "Rank: Dreamer";
+  if (count >= total) return "Rank: Ultimate Anime Fan";
+  const ratio = count / total;
+  if (ratio >= 0.7) return "Rank: Shonen Master";
+  if (ratio >= 0.35) return "Rank: Rising Otaku";
   if (count >= 1) return "Rank: Journey Starter";
   return "Rank: Dreamer";
 }

@@ -24,7 +24,7 @@ export function PosterImage({
     setFailed(false);
   }, [src]);
 
-  if (failed) {
+  if (failed || !src) {
     return (
       <div
         role="img"

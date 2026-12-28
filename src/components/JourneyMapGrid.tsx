@@ -1,19 +1,21 @@
-import { ANIME_LIST } from "../data/anime";
+import type { AnimeItem } from "../data/anime";
 import { PosterImage } from "./PosterImage";
 import { Check } from "lucide-react";
 
 interface JourneyMapGridProps {
+  animeList: AnimeItem[];
   completedIds?: Set<number>;
   onSelectAnime?: (id: number) => void;
 }
 
 export function JourneyMapGrid({
+  animeList,
   completedIds,
   onSelectAnime,
 }: JourneyMapGridProps) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-2.5 p-2 sm:p-3 bg-surface-container-lowest rounded-lg border border-outline-variant">
-      {ANIME_LIST.map((anime) => {
+      {animeList.map((anime, idx) => {
         const done = completedIds?.has(anime.id) ?? false;
         const inner = (
           <>
@@ -28,7 +30,7 @@ export function JourneyMapGrid({
             <div className="poster-scrim absolute inset-0 flex flex-col justify-between p-1.5">
               <div className="flex items-center justify-between">
                 <span className="w-5 h-5 rounded-full bg-surface-container-lowest/90 border border-primary text-on-surface font-label text-[10px] font-bold flex items-center justify-center tabular-nums">
-                  {anime.id}
+                  {idx + 1}
                 </span>
                 {done && (
                   <span className="w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center">

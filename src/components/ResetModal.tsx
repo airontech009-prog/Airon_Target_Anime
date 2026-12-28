@@ -3,11 +3,17 @@ import { RotateCcw } from "lucide-react";
 
 interface ResetModalProps {
   open: boolean;
+  total: number;
   onCancel: () => void;
   onConfirm: () => void;
 }
 
-export function ResetModal({ open, onCancel, onConfirm }: ResetModalProps) {
+export function ResetModal({
+  open,
+  total,
+  onCancel,
+  onConfirm,
+}: ResetModalProps) {
   useEffect(() => {
     if (!open) return;
     function onKeyDown(e: KeyboardEvent) {
@@ -38,7 +44,7 @@ export function ResetModal({ open, onCancel, onConfirm }: ResetModalProps) {
             Reset Your Journey?
           </h3>
           <p className="font-body text-body-md text-on-surface-variant mt-gutter-xs text-pretty">
-            This will uncheck all 14 completed anime and reset your progress
+            This will uncheck all {total} completed anime and reset your progress
             back to 0%.
           </p>
         </div>

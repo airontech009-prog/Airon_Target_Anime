@@ -9,28 +9,36 @@ import {
   Award,
   Star,
   Filter,
+  Plus,
+  Trash2,
 } from "lucide-react";
-import {
-  ANIME_LIST,
-  AnimeItem,
-  getRankLabel,
-} from "../data/anime";
+import { AnimeItem, getRankLabel } from "../data/anime";
 import { PosterImage } from "./PosterImage";
 import { JourneyMapGrid } from "./JourneyMapGrid";
 
 type WatchFilter = "all" | "todo" | "completed";
 
 interface WatchlistViewProps {
+  animeList: AnimeItem[];
   completedIds: Set<number>;
+  removedCount: number;
   onToggleCompletion: (id: number) => void;
   onOpenTrailer: (id: number) => void;
+  onOpenAddModal: () => void;
+  onRemoveAnime: (id: number) => void;
+  onRestoreDefaults: () => void;
   onRequestReset: () => void;
 }
 
 export function WatchlistView({
+  animeList,
   completedIds,
+  removedCount,
   onToggleCompletion,
   onOpenTrailer,
+  onOpenAddModal,
+  onRemoveAnime,
+  onRestoreDefaults,
   onRequestReset,
 }: WatchlistViewProps) {
   const [filter, setFilter] = useState<WatchFilter>("all");
@@ -38,16 +46,25 @@ export function WatchlistView({
   const [showMap, setShowMap] = useState(false);
 
   const count = completedIds.size;
-  const total = ANIME_LIST.length;
-  const percent = Math.round((count / total) * 100);
+  const total = animeList.length;
+  const percent = total > 0 ? Math.round((count / total) * 100) : 0;
+  const halfwayTarget = Math.max(1, Math.ceil(total / 2));
+  const allCompleted = total > 0 && count === total;
+
+  const displayIndexById = useMemo(() => {
+    const map = new Map<number, number>();
+    animeList.forEach((item, idx) => map.set(item.id, idx + 1));
+    return map;
+  }, [animeList]);
+
   const nextAnime = useMemo(
-    () => ANIME_LIST.find((a) => !completedIds.has(a.id)) ?? null,
-    [completedIds]
+    () => animeList.find((a) => !completedIds.has(a.id)) ?? null,
+    [animeList, completedIds]
   );
 
   const filteredAnime = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return ANIME_LIST.filter((anime: AnimeItem) => {
+    return animeList.filter((anime: AnimeItem) => {
       const done = completedIds.has(anime.id);
       if (filter === "todo" && done) return false;
       if (filter === "completed" && !done) return false;
@@ -61,30 +78,32 @@ export function WatchlistView({
       }
       return true;
     });
-  }, [completedIds, filter, searchQuery]);
+  }, [animeList, completedIds, filter, searchQuery]);
 
   const goals = [
     {
       label: "Complete the List",
       sub: `${count} / ${total} finished`,
-      achieved: count === total,
+      achieved: allCompleted,
       Icon: Award,
     },
     {
       label: "Enjoy Every Story",
-      sub: count >= 7 ? "Halfway there!" : "Watch at least 7",
-      achieved: count >= 7,
+      sub:
+        total > 0 && count >= halfwayTarget
+          ? "Halfway there!"
+          : `Watch at least ${halfwayTarget}`,
+      achieved: total > 0 && count >= halfwayTarget,
       Icon: Star,
     },
     {
       label: "Ultimate Anime Fan",
-      sub:
-        count >= total
-          ? "Legend unlocked!"
-          : count >= 1
-            ? "Journey underway"
-            : "Start your first one",
-      achieved: count === total,
+      sub: allCompleted
+        ? "Legend unlocked!"
+        : count >= 1
+          ? "Journey underway"
+          : "Start your first one",
+      achieved: allCompleted,
       Icon: Trophy,
     },
   ];
@@ -197,6 +216,15 @@ export function WatchlistView({
 
               <button
                 type="button"
+                onClick={onOpenAddModal}
+                className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Plus className="w-4 h-4" aria-hidden="true" />
+                <span>Add Target</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setShowMap((v) => !v)}
                 aria-expanded={showMap}
                 className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high hover:border-primary border border-outline-variant text-on-surface font-label text-label-sm transition-colors duration-state-change cursor-pointer whitespace-nowrap shrink-0"
@@ -208,7 +236,8 @@ export function WatchlistView({
               <button
                 type="button"
                 onClick={onRequestReset}
-                className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high hover:border-error border border-outline-variant text-error font-label text-label-sm transition-colors duration-state-change cursor-pointer whitespace-nowrap shrink-0"
+                disabled={count === 0}
+                className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high hover:border-error border border-outline-variant text-error disabled:opacity-45 disabled:cursor-not-allowed font-label text-label-sm transition-colors duration-state-change cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 <span>Reset</span>
@@ -228,7 +257,9 @@ export function WatchlistView({
                       className="w-2 h-2 rounded-full bg-secondary shrink-0"
                       aria-hidden="true"
                     />
-                    <span>Next to Watch (#{nextAnime.id})</span>
+                    <span>
+                      Next to Watch (#{displayIndexById.get(nextAnime.id) ?? 1})
+                    </span>
                   </p>
                   <h3 className="font-title text-headline-md text-secondary lantern-glow">
                     {nextAnime.title}
@@ -281,6 +312,36 @@ export function WatchlistView({
                 </button>
               </div>
             </>
+          ) : total === 0 ? (
+            <div className="text-center flex flex-col items-center justify-center gap-gutter-sm py-gutter-sm h-full">
+              <Plus className="w-10 h-10 text-primary" aria-hidden="true" />
+              <h3 className="font-headline text-headline-lg text-primary">
+                Your List is Empty
+              </h3>
+              <p className="font-body text-body-md text-on-surface-variant">
+                Search the web to add your favorite anime targets.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-gutter-sm mt-1">
+                <button
+                  type="button"
+                  onClick={onOpenAddModal}
+                  className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" aria-hidden="true" />
+                  <span>Add Target</span>
+                </button>
+                {removedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={onRestoreDefaults}
+                    className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-secondary text-secondary hover:bg-secondary hover:text-on-secondary font-label text-label-lg cursor-pointer"
+                  >
+                    <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                    <span>Restore Defaults</span>
+                  </button>
+                )}
+              </div>
+            </div>
           ) : (
             <div className="text-center flex flex-col items-center justify-center gap-gutter-sm py-gutter-sm h-full">
               <Trophy className="w-10 h-10 text-secondary" aria-hidden="true" />
@@ -288,8 +349,16 @@ export function WatchlistView({
                 All {total} Completed!
               </h3>
               <p className="font-body text-body-md text-on-surface-variant">
-                You are officially the Ultimate Anime Fan!
+                You are officially the Ultimate Anime Fan! Ready for more?
               </p>
+              <button
+                type="button"
+                onClick={onOpenAddModal}
+                className="mt-1 inline-flex items-center gap-1.5 px-gutter-lg py-gutter-xs rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors cursor-pointer"
+              >
+                <Plus className="w-4 h-4" aria-hidden="true" />
+                <span>Add More Targets</span>
+              </button>
             </div>
           )}
         </div>
@@ -318,44 +387,71 @@ export function WatchlistView({
             </button>
           </div>
           <JourneyMapGrid
+            animeList={animeList}
             completedIds={completedIds}
             onSelectAnime={onOpenTrailer}
           />
         </section>
       )}
 
-      {/* Main 14 Target Anime Poster Grid */}
+      {/* Main Target Anime Poster Grid */}
       <main className="flex flex-col gap-gutter-md">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
           <h2 className="font-headline text-headline-lg text-primary">
             Target Anime Watchlist
           </h2>
-          <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
-            Showing {filteredAnime.length} of {total} anime
-          </span>
+          <div className="flex flex-wrap items-center gap-gutter-sm">
+            {removedCount > 0 && (
+              <button
+                type="button"
+                onClick={onRestoreDefaults}
+                className="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-surface-container-high border border-secondary text-secondary hover:bg-secondary hover:text-on-secondary font-label text-label-sm transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Restore {removedCount} Default</span>
+              </button>
+            )}
+            <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+              Showing {filteredAnime.length} of {total} anime
+            </span>
+          </div>
         </div>
 
         {filteredAnime.length === 0 ? (
           <div className="text-center py-section bg-surface-container rounded-xl border border-outline-variant flex flex-col items-center gap-gutter-sm px-gutter-md">
             <Filter className="w-9 h-9 text-primary" aria-hidden="true" />
             <p className="font-title text-title-md text-on-surface">
-              No target anime match this filter.
+              {total === 0
+                ? "No targets in your watchlist yet."
+                : "No target anime match this filter."}
             </p>
             <p className="font-body text-body-sm text-on-surface-variant">
-              Try clearing your search or switching back to All ({total}).
+              {total === 0
+                ? "Search the web to add anime or restore the default 14."
+                : `Try clearing your search or switching back to All (${total}).`}
             </p>
-            {(filter !== "all" || searchQuery.trim() !== "") && (
+            <div className="mt-gutter-xs flex flex-wrap items-center justify-center gap-gutter-sm">
+              {(filter !== "all" || searchQuery.trim() !== "") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFilter("all");
+                    setSearchQuery("");
+                  }}
+                  className="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary transition-colors cursor-pointer"
+                >
+                  Clear Filters
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => {
-                  setFilter("all");
-                  setSearchQuery("");
-                }}
-                className="mt-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors cursor-pointer"
+                onClick={onOpenAddModal}
+                className="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors cursor-pointer"
               >
-                Clear Filters
+                <Plus className="w-4 h-4" aria-hidden="true" />
+                <span>Add Target from Web</span>
               </button>
-            )}
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-gutter-md items-stretch">
@@ -389,7 +485,7 @@ export function WatchlistView({
 
                     {/* Rank Number Badge */}
                     <span className="absolute top-2 left-2 z-20 w-7 h-7 rounded-full bg-surface-container-lowest/90 border border-primary flex items-center justify-center font-label text-label-sm text-on-surface tabular-nums">
-                      {anime.id}
+                      {displayIndexById.get(anime.id) ?? anime.id}
                     </span>
 
                     {/* Status Ribbon */}
@@ -459,18 +555,29 @@ export function WatchlistView({
                         </span>
                       </label>
 
-                      <button
-                        type="button"
-                        onClick={() => onOpenTrailer(anime.id)}
-                        className="w-7 h-7 rounded-DEFAULT bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-primary flex items-center justify-center transition-colors duration-state-change cursor-pointer shrink-0"
-                        title="Watch Trailer & Details"
-                        aria-label={`Open details and trailer for ${anime.title}`}
-                      >
-                        <Play
-                          className="w-3.5 h-3.5 fill-current"
-                          aria-hidden="true"
-                        />
-                      </button>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => onOpenTrailer(anime.id)}
+                          className="w-7 h-7 rounded-DEFAULT bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-primary flex items-center justify-center transition-colors duration-state-change cursor-pointer shrink-0"
+                          title="Watch Trailer & Details"
+                          aria-label={`Open details and trailer for ${anime.title}`}
+                        >
+                          <Play
+                            className="w-3.5 h-3.5 fill-current"
+                            aria-hidden="true"
+                          />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onRemoveAnime(anime.id)}
+                          className="w-7 h-7 rounded-DEFAULT bg-surface-container-high hover:bg-error/20 text-outline hover:text-error flex items-center justify-center transition-colors duration-state-change cursor-pointer shrink-0"
+                          title="Remove from watchlist"
+                          aria-label={`Remove ${anime.title} from watchlist`}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -493,7 +600,7 @@ export function WatchlistView({
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-md gap-y-gutter-xs">
-            {ANIME_LIST.map((anime) => {
+            {animeList.map((anime, idx) => {
               const done = completedIds.has(anime.id);
               return (
                 <label
@@ -511,7 +618,7 @@ export function WatchlistView({
                       done ? "line-through opacity-55" : "text-on-parchment"
                     }`}
                   >
-                    {anime.id}. {anime.title}
+                    {idx + 1}. {anime.title}
                   </span>
                 </label>
               );
@@ -530,8 +637,8 @@ export function WatchlistView({
                 {nextAnime.title}
               </h3>
               <p className="font-body text-body-sm text-on-surface-variant max-w-xs text-pretty tabular-nums">
-                Target #{nextAnime.id} · {nextAnime.genres.join(" / ")} ·{" "}
-                {nextAnime.episodes}
+                Target #{displayIndexById.get(nextAnime.id) ?? 1} ·{" "}
+                {nextAnime.genres.join(" / ")} · {nextAnime.episodes}
               </p>
               <button
                 type="button"
@@ -542,6 +649,24 @@ export function WatchlistView({
                 <PlayCircle className="w-5 h-5" aria-hidden="true" />
               </button>
             </>
+          ) : total === 0 ? (
+            <div className="text-center flex flex-col items-center gap-gutter-sm py-gutter-sm">
+              <Plus className="w-10 h-10 text-primary" aria-hidden="true" />
+              <h3 className="font-headline text-headline-lg text-primary">
+                Add Your First Anime
+              </h3>
+              <p className="font-body text-body-md text-on-surface-variant">
+                Build your custom anime journey in seconds.
+              </p>
+              <button
+                type="button"
+                onClick={onOpenAddModal}
+                className="mt-gutter-xs inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors cursor-pointer"
+              >
+                <Plus className="w-4 h-4" aria-hidden="true" />
+                <span>Add Target</span>
+              </button>
+            </div>
           ) : (
             <div className="text-center flex flex-col items-center gap-gutter-sm py-gutter-sm">
               <Trophy className="w-10 h-10 text-secondary" aria-hidden="true" />
@@ -551,6 +676,14 @@ export function WatchlistView({
               <p className="font-body text-body-md text-on-surface-variant">
                 You are officially the Ultimate Anime Fan!
               </p>
+              <button
+                type="button"
+                onClick={onOpenAddModal}
+                className="mt-gutter-xs inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors cursor-pointer"
+              >
+                <Plus className="w-4 h-4" aria-hidden="true" />
+                <span>Add More Targets</span>
+              </button>
             </div>
           )}
         </div>
@@ -593,7 +726,7 @@ export function WatchlistView({
           </div>
           <div className="pt-gutter-md border-t border-outline-variant text-center">
             <span className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-secondary font-label text-label-sm">
-              {getRankLabel(count)}
+              {getRankLabel(count, total)}
             </span>
           </div>
         </div>
