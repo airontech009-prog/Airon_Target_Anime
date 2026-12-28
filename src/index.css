@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFB0CD;
+  --color-on-primary: #640039;
+  --color-primary-container: #F751A1;
+  --color-on-primary-container: #480028;
+  --color-secondary: #FFB95F;
+  --color-on-secondary: #472A00;
+  --color-secondary-container: #EE9800;
+  --color-on-secondary-container: #5B3800;
+  --color-tertiary: #68E04B;
+  --color-on-tertiary: #063900;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-background: #100923;
+  --color-on-background: #E8DDFF;
+  --color-surface: #160F29;
+  --color-surface-container-lowest: #100923;
+  --color-surface-container-low: #1E1732;
+  --color-surface-container: #221B36;
+  --color-surface-container-high: #2D2641;
+  --color-surface-container-highest: #38304C;
+  --color-on-surface: #E8DDFF;
+  --color-on-surface-variant: #DEBEC8;
+  --color-outline: #A68992;
+  --color-outline-variant: #574048;
+  --color-parchment: #F5DEB3;
+  --color-on-parchment: #2B1D12;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Pacifico", sans-serif;
+  --font-headline: "Caveat", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-jp: "Noto Serif JP", serif;
+
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 64px;
+  --text-display-lg--letter-spacing: 0.5px;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: 0px;
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: 0.25px;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: 0.25px;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-jp: 13px;
+  --text-title-jp--line-height: 18px;
+  --text-title-jp--letter-spacing: 0.5px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.4px;
+
+  --transition-duration-state-change: 150ms;
+  --transition-duration-card-lift: 240ms;
+  --transition-duration-surface-enter: 250ms;
+  --transition-timing-function-state-change: ease-out;
+  --transition-timing-function-card-lift: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: #100923;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(247, 81, 161, 0.20) 0%, transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(255, 176, 205, 0.16) 0%, transparent 40%),
+      radial-gradient(circle at 50% 85%, rgba(238, 152, 0, 0.12) 0%, transparent 45%),
+      linear-gradient(180deg, #100923 0%, #160F29 52%, #1E1732 100%);
+    background-attachment: fixed;
+    color: #E8DDFF;
+  }
+}
+
+.font-display {
+  font-weight: 400;
+}
+
+.font-headline {
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-weight: 800;
+}
+
+.text-title-md {
+  font-weight: 700;
+}
+
+.text-title-jp {
+  font-family: var(--font-jp);
+  font-weight: 700;
+}
+
+.text-body-sm {
+  font-weight: 500;
+}
+
+.text-label-lg {
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-weight: 700;
+}
+
+.sakura-glow {
+  text-shadow:
+    0 0 14px rgba(255, 176, 205, 0.65),
+    0 0 32px rgba(247, 81, 161, 0.45);
+}
+
+.lantern-glow {
+  text-shadow:
+    0 0 12px rgba(255, 185, 95, 0.65),
+    0 0 24px rgba(238, 152, 0, 0.35);
+}
+
+.anime-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 6px;
+  border: 2px solid #FFB0CD;
+  background: #100923;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+  flex-shrink: 0;
+}
+
+.anime-check:focus-visible {
+  outline: 2px solid #FFB95F;
+  outline-offset: 2px;
+}
+
+.anime-check::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em #480028;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.anime-check:checked {
+  background: linear-gradient(135deg, #FFB0CD, #FFB95F);
+  border-color: #FFB95F;
+}
+
+.anime-check:checked::before {
+  transform: scale(1);
+}
+
+.parchment-check {
+  border-color: #2B1D12;
+  background: rgba(245, 222, 179, 0.75);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.parchment-check:checked {
+  background: linear-gradient(135deg, #640039, #855300);
+  border-color: #2B1D12;
+}
+
+.parchment-check::before {
+  box-shadow: inset 1em 1em #F5DEB3;
+}
+
+.hover-synopsis-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 9, 35, 0.28) 0%,
+    rgba(22, 15, 41, 0.92) 52%,
+    rgba(16, 9, 35, 0.98) 100%
+  );
+}
+
+.poster-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 9, 35, 0.05) 0%,
+    rgba(16, 9, 35, 0.45) 55%,
+    rgba(16, 9, 35, 0.94) 100%
+  );
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #F751A1 0%, #FFB0CD 50%, #FFB95F 100%);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill,
+  .anime-check,
+  .anime-check::before {
+    transition: none !important;
+  }
+}

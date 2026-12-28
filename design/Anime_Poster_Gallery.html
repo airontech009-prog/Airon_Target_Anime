@@ -1,0 +1,489 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Poster Gallery — My Anime Journey</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="44e2eca62aa1b1a1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB0CD',
+        'on-primary': '#640039',
+        'primary-container': '#F751A1',
+        'on-primary-container': '#480028',
+        'secondary': '#FFB95F',
+        'on-secondary': '#472A00',
+        'secondary-container': '#EE9800',
+        'on-secondary-container': '#5B3800',
+        'tertiary': '#68E04B',
+        'on-tertiary': '#063900',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#100923',
+        'on-background': '#E8DDFF',
+        'surface': '#160F29',
+        'surface-container-lowest': '#100923',
+        'surface-container-low': '#1E1732',
+        'surface-container': '#221B36',
+        'surface-container-high': '#2D2641',
+        'surface-container-highest': '#38304C',
+        'on-surface': '#E8DDFF',
+        'on-surface-variant': '#DEBEC8',
+        'outline': '#A68992',
+        'outline-variant': '#574048',
+        'parchment': '#F5DEB3',
+        'on-parchment': '#2B1D12',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Pacifico"', 'sans-serif'],
+        'headline': ['"Caveat"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-jp': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '240ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(247, 81, 161, 0.20) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(255, 176, 205, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(238, 152, 0, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #100923 0%, #160F29 52%, #1E1732 100%);
+    }
+
+    .sakura-glow {
+      text-shadow:
+        0 0 14px rgba(255, 176, 205, 0.65),
+        0 0 32px rgba(247, 81, 161, 0.45);
+    }
+
+    .lantern-glow {
+      text-shadow:
+        0 0 12px rgba(255, 185, 95, 0.65),
+        0 0 24px rgba(238, 152, 0, 0.35);
+    }
+
+    .poster-scrim {
+      background: linear-gradient(180deg, rgba(16, 9, 35, 0.05) 0%, rgba(16, 9, 35, 0.45) 55%, rgba(16, 9, 35, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-on-surface antialiased relative overflow-x-hidden">
+
+  <!-- Main Shell -->
+  <div class="relative z-10 min-h-screen max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Top Navigation & Creator Tag -->
+    <nav aria-label="Primary navigation" class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+      <a href="../my-anime-journey/index.html" class="inline-flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-primary" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md">My Anime Journey</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="../my-anime-journey/index.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Watchlist</span>
+        </a>
+        <a href="poster-gallery.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span data-design-text-token="label-lg">Poster Gallery</span>
+        </a>
+        <a href="../about-us/about-us.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">About Us</span>
+        </a>
+        <a href="../about-us/about-us.html" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-sm">Created by AirOn</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="text-center flex flex-col items-center gap-gutter-sm">
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-primary">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">photo_library</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">14 Curated Posters · Visual Archive</span>
+      </div>
+
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-primary sakura-glow text-balance">
+        Anime Poster Gallery
+      </h1>
+
+      <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface-variant">
+        Every Target Series Poster in One Collection
+      </p>
+    </header>
+
+    <!-- Filter & Search Controls -->
+    <section aria-label="Gallery controls" class="bg-surface-container rounded-xl p-gutter-md sm:p-gutter-lg border border-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter posters by genre">
+        <button data-genre="all" type="button" class="genre-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-primary-container text-on-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">All (14)</span>
+        </button>
+        <button data-genre="Action" type="button" class="genre-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Action</span>
+        </button>
+        <button data-genre="Dark Fantasy" type="button" class="genre-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Dark Fantasy</span>
+        </button>
+        <button data-genre="Adventure" type="button" class="genre-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Adventure</span>
+        </button>
+        <button data-genre="Comedy" type="button" class="genre-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Comedy</span>
+        </button>
+        <button data-genre="Thriller" type="button" class="genre-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Thriller</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <div class="relative">
+          <span class="material-symbols-outlined text-outline absolute left-3 top-1/2 -translate-y-1/2 text-base pointer-events-none" aria-hidden="true">search</span>
+          <input id="gallerySearch" type="search" placeholder="Search poster or studio..." aria-label="Search poster or studio" class="pl-9 pr-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-sm focus:border-primary focus:ring-0 w-52 sm:w-60">
+        </div>
+
+        <button id="toggleMapBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-secondary text-secondary hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">map</span>
+          <span data-design-text-token="label-lg">Full Poster Map</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Collapsible Full 2x7 Journey Map Banner -->
+    <section id="mapBanner" hidden class="bg-surface-container rounded-xl p-gutter-md sm:p-gutter-lg border border-secondary flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-secondary" aria-hidden="true">grid_view</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Complete 2×7 Anime Journey Poster Map</h2>
+        </div>
+        <button id="closeMapBtn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+          <span data-design-text-token="label-sm">Hide Map</span>
+        </button>
+      </div>
+      <div class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1hHJ8Z9AM5Q6TqkZ185oTPFc5wWhnaInsOiS4OsNgrTzET_gx-1aVrH-fEDkzi_5tzhTrdjqEn5qTHyndlaqtV0CfbB88g8VAxReDA_go9BWMetEvXcclNYeUXBffkdk1_CWMGYrf1xOmzRsWCapf6sIDNZN8Wknv9BlwVtYGb_HSyENOJ19Ug5Rua69zQQBxz7R0P-1od-4FI38UhlOHQ056knG-Zp0qjKr77ELwoICgzQ" alt="Complete 2x7 Anime Journey Poster Map" class="w-full h-auto object-cover" data-stitch-original-src="3624b6049aa493cf===../../images/journey-map.png">
+      </div>
+    </section>
+
+    <!-- Poster Gallery Grid -->
+    <main class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <p id="galleryCount" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+          Showing 14 of 14 posters
+        </p>
+      </div>
+
+      <div id="posterGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- Populated by script -->
+      </div>
+    </main>
+
+    <!-- Cozy Footer -->
+    <footer class="mt-auto pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-center sm:text-left">
+      <div class="flex flex-col gap-1">
+        <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+          Anime is not just a hobby... It&#39;s a journey of a lifetime
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Created by AirOn · Creative &amp; Tech — Custom Design · Digital Products · Creative Tech
+        </p>
+      </div>
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-surface-container border border-outline-variant">
+        <span class="material-symbols-outlined text-secondary" aria-hidden="true" data-original-icon="lantern">circle</span>
+        <div>
+          <p data-design-text-token="title-jp" class="font-title text-title-jp text-on-surface">がんばって!</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">(Good Luck!)</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Poster Lightbox Modal -->
+  <div id="posterModal" hidden class="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-container rounded-xl border border-primary max-w-4xl w-full overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-6 bg-surface-container-lowest flex items-center justify-center p-gutter-md">
+        <img id="modalPosterImg" src alt class="w-full max-h-[540px] object-contain rounded-lg">
+      </div>
+      <div class="md:col-span-6 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <p id="modalJp" data-design-text-token="title-jp" class="font-title text-title-jp text-primary"></p>
+              <h2 id="modalTitle" data-design-text-token="headline-md" class="font-title text-headline-md text-on-surface"></h2>
+            </div>
+            <button id="closeModalBtn" type="button" aria-label="Close poster preview" class="p-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div id="modalMeta" class="flex flex-wrap items-center gap-gutter-xs"></div>
+
+          <p id="modalHighlight" data-design-text-token="body-md" class="font-body text-body-md text-secondary italic pt-gutter-xs"></p>
+          <p id="modalSynopsis" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="prevPosterBtn" type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_left</span>
+              <span data-design-text-token="label-lg">Prev</span>
+            </button>
+            <button id="nextPosterBtn" type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Next</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <a href="../my-anime-journey/index.html" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-DEFAULT bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">checklist</span>
+            <span data-design-text-token="label-lg">Open in Watchlist</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="1ccf96334aeef226===../../images/posters/01-sakamoto-days.png|||9112af429fa31b3d===../../images/posters/02-vinland-saga.png|||422f91dfbb5ff3fd===../../images/posters/03-death-note.png|||c6828c705af4647e===../../images/posters/04-chainsaw-man.png|||d0e0ed722550f6b2===../../images/posters/05-demon-slayer.png|||ba5538d030c415c5===../../images/posters/06-haikyu.png|||a349193d8d4cba57===../../images/posters/07-jujutsu-kaisen.png|||7c1e88b856e60c9e===../../images/posters/08-dr-stone.png|||418d9c9b97245b0a===../../images/posters/09-black-clover.png|||752175152c028ae8===../../images/posters/10-my-hero-academia.png|||696af4c0f598e36b===../../images/posters/11-tokyo-revengers.png|||9225af53281cbc73===../../images/posters/12-spy-x-family.png|||1b0cd75ac2b6cda6===../../images/posters/13-naruto.png|||82aaa627d8a71725===../../images/posters/14-one-piece.png">
+    const POSTERS = [
+      { id: 1, title: "Sakamoto Days", jp: "サカモトデイズ", poster: "https://lh3.googleusercontent.com/aida/ALJJyrCa3MZdmiOBpoWEBL5GaNTKHuadAhdE-A8xUDyjeJpdGJdo5Xs38KksKTAVnCuGolWz09Ubu0y3o18Lo2Qs0uzlD56ED4INLhHRIfimpQpE9LcHU3vHeI8itBm4AhY56VGxjmt-E7Xa7M1JOGScok_9ujb-RMej_Q3cd3laq7d9PRvwbaUTWX6_GCLH9vFJ3liNIM0lEuCRH1Gj_CDmTv1DPRjJ-Ol7FxIegtn_GaUgxK8JfhFM-Gkz-ww", studio: "TMS Entertainment", year: "2025", genres: ["Action", "Comedy"], episodes: "11+ Eps", rating: "8.4", highlight: "John Wick meets cozy convenience-store slice of life with kinetic fight choreography.", synopsis: "A legendary retired hitman living peacefully as a convenience store owner must protect his family from assassins without breaking his no-kill rule." },
+      { id: 2, title: "Vinland Saga", jp: "ヴィンランド・サガ", poster: "https://lh3.googleusercontent.com/aida/ALJJyrC1CryVbTjSxFnwLYReysaRazwGCxLT-ao6Un9CsJo5o2BkX7wNlBQWQ9AtF88Ezrpj3LIP2l_7c1y6dEzNfoscuguih_9HsUoUqqiIdXpT2sjTi791n0NK_dWcK0fTXJUydDyPp9MYgbbZzAfGLRj3wz-2XIP9I_p80V1il2bOdSl5otv-yCIfKR3Spw5kekyTo3MtxsBGWN-ETTJRfIgFqwrzVkKzIaYtr-rT_aLFpfO-sMD1ksuozw", studio: "Wit / MAPPA", year: "2019", genres: ["Seinen", "Historical"], episodes: "48 Eps", rating: "8.8", highlight: "One of the finest character redemption arcs in modern anime.", synopsis: "Young Thorfinn seeks revenge against the mercenary leader who killed his father, only to discover the true meaning of a warrior in a brutal Viking age." },
+      { id: 3, title: "Death Note", jp: "デスノート", poster: "https://lh3.googleusercontent.com/aida/ALJJyrDG2pA_BAF1U_IcOROWw7DBS4Xzf3nmKmzKvRqqz0ufQYyJrL-chle4jSx2ZBWW3TXruuJJ9JTjgQhVEac0cbp1Sw7_iTCYxN7v5Jx3c3nXWaVTUWunD7eu6-3oZzag0gKBiH5RxrzxlQDUXj-fKok2vY-b2W85VvJyc8ncneIxXAXOMcupqcDNflI6j2t9H_hcoZM8-3dgzZQSL8ycnFdJS7D12AZ7msoSgsrI0XBZ_S0acbrB", studio: "Madhouse", year: "2006", genres: ["Thriller", "Mystery"], episodes: "37 Eps", rating: "8.6", highlight: "Razor-sharp psychological chess match between Light Yagami and L.", synopsis: "A brilliant high school student finds a supernatural notebook that kills anyone whose name is written inside, sparking a tense cat-and-mouse war with L." },
+      { id: 4, title: "Chainsaw Man", jp: "チェンソーマン", poster: "https://lh3.googleusercontent.com/aida/ALJJyrAK5Ph2eIl5RO0gdrM7ff-G0J83QhBmArrBCWchDbZUgrFqsBywfZYtmKfCgv0lEzCI2GM9px0Uc5LfwFYzqY1Hk81w0PFe_C7dHSI51zSc3gM0zv3_FANUML_RncIZn_ZdMLw9Nrlwe-lvubFyXH4nLJyX-NAVwcrFr7rr6_jsCxVmVn_tKeb9KHzv46coSHGcfXcsWiMit3M2_wq14SeRD72VI_UNHG9clpwJYTWOYHmM9y0LpVEv", studio: "MAPPA", year: "2022", genres: ["Action", "Dark Fantasy"], episodes: "12 Eps", rating: "8.5", highlight: "Cinematic framing, wild devil-hunting chaos, and unforgettable ending themes.", synopsis: "Denji merges with his pet chainsaw devil Pochita to survive, becoming a Public Safety Devil Hunter in a gritty, chaotic world." },
+      { id: 5, title: "Demon Slayer", jp: "鬼滅の刃", poster: "https://lh3.googleusercontent.com/aida/ALJJyrBXGf2vkqjnjGQg8e7peV2y4MhwvBD-MVdG2KSFpF66jQRz3lTu3szX5TkTTfaL5xxpTTbvUMVBfkZugVJWtpUuIDJz5AMky4wq6Lv1p6hK7RwkMXRaWuVe0WS2LmaxlKBQM5xLYIAZDrQ9Vyhe11ZKO_iB6psCTAqBJLw9YdmSJW322fiNEJAKg8iSYz56s6K4BZHpPASzDibFRcLxpiFPcF6FQv0GxK0waM0KNAqBRii9aYG4Iptorw", studio: "ufotable", year: "2019", genres: ["Action", "Supernatural"], episodes: "55+ Eps", rating: "8.6", highlight: "Breathtaking Water & Sun Breathing animation paired with fierce sibling devotion.", synopsis: "After demons slaughter his family and curse his sister Nezuko, Tanjiro trains as a Demon Slayer to avenge them and find a cure." },
+      { id: 6, title: "Haikyu!!", jp: "ハイキュー!!", poster: "https://lh3.googleusercontent.com/aida/ALJJyrC5bbdtmXhjDL3aTEVUF3VxGlVS76wnNqEQWTz6k0LoN7MRhQ1bZZpIjO282BZ11pabmJ79c5EPe_sfjsmqFRuor9HUEWVy8wX43VTQes7AQ7tWGPCgd8ow5u5ntzW1YL_42SjWyYnSR_FpptoEMuDKpCou1Q55zIMEH-t2mTNJBYuq-kKjiaQ3SLXfyuJamzBEPaKsyOO-g3JlTQ0F6TUCsCWMZa-zllI8HIhRdkXluoHd", studio: "Production I.G", year: "2014", genres: ["Sports", "Shonen"], episodes: "85+ Eps", rating: "8.7", highlight: "Pure adrenaline and teamwork that makes every rally feel like a championship final.", synopsis: "Determined despite his short stature, Shoyo Hinata joins Karasuno High's volleyball team and pairs up with his rival setter to reach Nationals." },
+      { id: 7, title: "Jujutsu Kaisen", jp: "呪術廻戦", poster: "https://lh3.googleusercontent.com/aida/ALJJyrB2ZkF2Lo8etzUfcVWjN8DgRXVufzfMOpZcxd24Cuvlkv-C2cTRJ1DA1DK3pDTQ1Eba3Bc7KFZA8Kc37dnJ2kYtp1NJfYu7xJafNawse91uc-AAl_kuG_cItKSc5esWRnaF3ZLpZqnHzJxOVOn5LaNX-TqDQV1_2aiFa1cKmZmdqxX8frqMGbZMjT5XNV0HORnT3V0Ox6YMhhrvEbgPdIiFDPxPBe9eRPPW16ZQESrhlQ_o2-NnFz_pccl2", studio: "MAPPA", year: "2020", genres: ["Action", "Dark Fantasy"], episodes: "47+ Eps", rating: "8.6", highlight: "Domain Expansions, Satoru Gojo, and relentless Shibuya-scale stakes.", synopsis: "Yuji Itadori swallows a cursed finger to save his friends and enters Tokyo Jujutsu High under the guidance of the unstoppable Satoru Gojo." },
+      { id: 8, title: "Dr. Stone", jp: "ドクターストーン", poster: "https://lh3.googleusercontent.com/aida/ALJJyrAWPOpV_smoet16E-MboCowhcWWGTbJF8N5rcFanVy2xVsecBTsRyWYdLXyVxLwHwoFdhsbNOvGY7XuBsrCslhiByjIcj5JiZU8yF41-CEa_7gmnGuK9SKZFz-XVutVJyoKs1LkIo5e4DH8Or1zy3s944K50q1fYpW-RF9Fofgy1mzsxnGHxjipkE1RHMVVOgGBhvvXrLvv_vOIfhNt6UwNbKRx8Jtyvp4uc9PfhulpwZVIq0w", studio: "TMS Entertainment", year: "2019", genres: ["Sci-Fi", "Adventure"], episodes: "57+ Eps", rating: "8.3", highlight: "Rebuilding 2 million years of human science from scratch—10 billion percent exhilarating.", synopsis: "After a mysterious flash turns humanity to stone for 3,700 years, genius scientist Senku Ishigami vows to rebuild civilization with science." },
+      { id: 9, title: "Black Clover", jp: "ブラッククローバー", poster: "https://lh3.googleusercontent.com/aida/ALJJyrAEvDrlGjKVWRAU-ZMpWBafyC8Kft-dV42FqLgF_YURQgpyld1PkgAm_mH27MimdHhgZof7Y5RAVLOJwuINUjDIC2c0btlTDhLROkuraVovCD5qOvYzeQb9KRcVrJyJQJJAKervaKc4rZq2vYx9CpmFQA7GI2mklkLOemqBq9Zxte4pv8biWQXkuenQ9nVjDxZzNjQ6JhRHb49FcNbdYqJYzreOnEp5I0N3p_fBgm0Mwxgo_7XOY5iZlQ", studio: "Pierrot", year: "2017", genres: ["Action", "Fantasy"], episodes: "170 Eps", rating: "8.2", highlight: "Asta's relentless grit and anti-magic swords turning zero-mana into a superpower.", synopsis: "Born without magic in a world where magic is everything, Asta wields an anti-magic grimoire and aims to become the Wizard King." },
+      { id: 10, title: "My Hero Academia", jp: "僕のヒーローアカデミア", poster: "https://lh3.googleusercontent.com/aida/ALJJyrBKECO58jIaqT0yBtyGiuFKyMYD0tzzZ-n9RCvZcuEoelGryB3iv9fdM25mHFeeWkD419rx_JYFWSyKqeMyO307BByQcJqnTqW-K8-kYXhuloCZx8o5SnVd3OhOfGvM2ABxHDIgV76Yx5cPjxTtYts9lq6m0Vd9gPZmSXANc0mIlGhDMqW51Y4Ss43qabi2RWCyIWqryVAsUWVpeH0pChkMFt7udgTUFUhs42jvPWDV4ATL754wGQhemZ_7IQ", studio: "Bones", year: "2016", genres: ["Action", "Superhero"], episodes: "150+ Eps", rating: "8.3", highlight: "Plus Ultra spirit, All Might's legacy, and Class 1-A growing together.", synopsis: "Quirkless boy Izuku Midoriya inherits the legendary One For All power from All Might and enrolls at U.A. High to become the greatest hero." },
+      { id: 11, title: "Tokyo Revengers", jp: "東京リベンジャーズ", poster: "https://lh3.googleusercontent.com/aida/ALJJyrAEknZGqUMLRLr8wdCQ0oy_4YW_OxXpj1n0I5dwoHkv0Du73c60_2VQy3MgidPQGwgshamhDAhs2nS1xMa4qsSoBWOIvbeELBBmgbWCywQOoGzTrbhYIsRTBZRbjzxnkVKlnDNcKDIQBk7DKxX4a6EgWbCi2zPG3k10Bevq_hKyz8r1BpwZ5jeiWXd7IGPqdNi2himZptRE3D_Qf_T_qKMsoPo3ot6QVzNbbw2NBBUOEnlS9qzQcInHkKLJXg", studio: "LIDENFILMS", year: "2021", genres: ["Action", "Sci-Fi"], episodes: "50 Eps", rating: "8.0", highlight: "Time-leaping brotherhood and high-stakes Toman rivalries.", synopsis: "Takemichi travels 12 years back into his middle school days to save his ex-girlfriend by changing the fate of the Tokyo Manji Gang." },
+      { id: 12, title: "Spy x Family", jp: "スパイファミリー", poster: "https://lh3.googleusercontent.com/aida/ALJJyrBW8af9EKbbRjEccw0JDsxrYpiYDCHpbI_ki0-zYaoRPcW_sB0eiSgFfwbkAA-NwvzTNljBnvvkl92wqqigXHCIC1ZufLWre8Ec4VRU4A5pPCTWSBLOv94lgtpJpX2gkJMyJNWMxvPxCTddAw2izWt5gXEAXXEnf3Tl68SF44YQh26l41YMnbCx9uCfVVtkJht5RJNtT_GnGcvH5FTH0pZNNyWYRwbdnzy8bUwzlHBKia_wHk-DvlrenA", studio: "Wit / CloverWorks", year: "2022", genres: ["Comedy", "Action"], episodes: "37+ Eps", rating: "8.6", highlight: "A spy dad, assassin mom, and telepathic Anya—the coziest found family.", synopsis: "Master spy Twilight must build a fake family for a top-secret mission, unknowingly adopting a telepathic daughter and marrying a deadly assassin." },
+      { id: 13, title: "Naruto", jp: "ナルト", poster: "https://lh3.googleusercontent.com/aida/ALJJyrD3b99WUBTRspE1fwZ0ngcy9gTZqg9HXcsy6cHfTJi8ECXidU_OQjU0X3zOS1VYcOnhY5s_EzN5224FisuHxCETG7KE3UYAhc2fXy_fLQgA-9kth0E9eCtClcF3KofIzLgu3ZM5Ac_ycTtMDvqLgY6aG1c-UNYyrbiqULprBO18I7hsgYFiuWs37vd4IVx8zUxUTPkSM9Mg_xau7ET6zKKzMsMRQoifvIVj2iFX8Nf-THXz", studio: "Pierrot", year: "2002", genres: ["Action", "Adventure"], episodes: "720 Eps", rating: "8.7", highlight: "From outcast orphan to Seventh Hokage—an unforgettable shinobi journey.", synopsis: "Naruto Uzumaki dreams of becoming Hokage to earn his village's respect while carrying the Nine-Tails fox sealed inside him." },
+      { id: 14, title: "One Piece", jp: "ワンピース", poster: "https://lh3.googleusercontent.com/aida/ALJJyrDbQFSzy4w7rhVIfAmKCTLHsVYeJDdYBTw6kzJX6cZ765Pr1LLm9TNlvGWMMetK0je4r38HPxAsaGbr5nc8cWdb8OFQPK86S6qmt4TkziVGQ8o77FxEHLDQcz8g6BYi9-US_y8uAIDH1b2NtvTQuCzBf7OdXO76cL0dEeJBxVTo7gty43S-4F4GAdwobYCPeX2JRKCMjbU_A0NHwKyLg03gCvFKmarbEfkyBBFkCt-nCAxOF52S", studio: "Toei Animation", year: "1999", genres: ["Adventure", "Fantasy"], episodes: "1100+ Eps", rating: "8.9", highlight: "The grandest pirate adventure ever told—Straw Hat crew forever.", synopsis: "Monkey D. Luffy sets sail across the Grand Line with his Straw Hat crew in search of the legendary One Piece treasure to become Pirate King." }
+    ];
+
+    let activeGenre = "all";
+    let searchQuery = "";
+    let activeModalIndex = 0;
+
+    const posterGrid = document.getElementById("posterGrid");
+    const galleryCount = document.getElementById("galleryCount");
+    const gallerySearch = document.getElementById("gallerySearch");
+    const mapBanner = document.getElementById("mapBanner");
+    const posterModal = document.getElementById("posterModal");
+
+    function getFiltered() {
+      return POSTERS.filter(p => {
+        const matchesGenre = activeGenre === "all" || p.genres.includes(activeGenre);
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.studio.toLowerCase().includes(q) || p.genres.some(g => g.toLowerCase().includes(q));
+        return matchesGenre && matchesSearch;
+      });
+    }
+
+    function renderGallery() {
+      const items = getFiltered();
+      galleryCount.textContent = `Showing ${items.length} of ${POSTERS.length} posters`;
+
+      if (items.length === 0) {
+        posterGrid.innerHTML = `
+          <div class="col-span-full bg-surface-container rounded-xl p-gutter-xl border border-outline-variant text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-4xl" aria-hidden="true">image_search</span>
+            <p class="font-title text-title-md text-on-surface">No posters match your filter</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Try clearing your search or selecting All (14).</p>
+          </div>
+        `;
+        return;
+      }
+
+      posterGrid.innerHTML = items.map(item => `
+        <article class="group bg-surface-container rounded-xl border border-outline-variant hover:border-primary overflow-hidden flex flex-col h-full transition-colors duration-card-lift">
+          <div class="relative aspect-[3/4] bg-surface-container-lowest overflow-hidden">
+            <img
+              src="${item.poster}"
+              alt="${item.title} official anime poster"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-lift"
+              loading="lazy"
+            />
+            <div class="poster-scrim absolute inset-0 flex flex-col justify-between p-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high/90 border border-outline-variant text-on-surface font-label text-label-sm tabular-nums">
+                  #${String(item.id).padStart(2, "0")}
+                </span>
+                <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-container-high/90 border border-secondary text-secondary font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                  <span>${item.rating}</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <p class="font-title text-title-jp text-primary">${item.jp}</p>
+                <h2 class="font-title text-title-md text-on-surface">${item.title}</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">${item.studio} · ${item.year}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm bg-surface-container mt-auto">
+            <div class="flex flex-wrap gap-1">
+              ${item.genres.map(g => `<span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">${g}</span>`).join("")}
+            </div>
+            <button
+              type="button"
+              data-open-poster="${item.id}"
+              class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-DEFAULT bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-sm transition-colors duration-state-change shrink-0"
+            >
+              <span class="material-symbols-outlined text-base" aria-hidden="true">zoom_in</span>
+              <span>View</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const idx = POSTERS.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      activeModalIndex = idx;
+      const item = POSTERS[idx];
+
+      document.getElementById("modalPosterImg").src = item.poster;
+      document.getElementById("modalPosterImg").alt = `${item.title} poster`;
+      document.getElementById("modalJp").textContent = item.jp;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalHighlight").textContent = `"${item.highlight}"`;
+      document.getElementById("modalSynopsis").textContent = item.synopsis;
+      document.getElementById("modalMeta").innerHTML = [
+        item.studio,
+        item.year,
+        item.episodes,
+        `★ ${item.rating}`,
+        ...item.genres
+      ].map(tag => `<span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm">${tag}</span>`).join("");
+
+      posterModal.hidden = false;
+    }
+
+    document.querySelectorAll(".genre-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeGenre = btn.dataset.genre;
+        document.querySelectorAll(".genre-btn").forEach(b => {
+          const active = b.dataset.genre === activeGenre;
+          b.className = active
+            ? "genre-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-primary-container text-on-primary-container transition-colors duration-state-change"
+            : "genre-btn px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary transition-colors duration-state-change";
+        });
+        renderGallery();
+      });
+    });
+
+    gallerySearch.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderGallery();
+    });
+
+    document.getElementById("toggleMapBtn").addEventListener("click", () => {
+      mapBanner.hidden = !mapBanner.hidden;
+    });
+    document.getElementById("closeMapBtn").addEventListener("click", () => {
+      mapBanner.hidden = true;
+    });
+
+    posterGrid.addEventListener("click", e => {
+      const btn = e.target.closest("[data-open-poster]");
+      if (btn) openModal(Number(btn.dataset.openPoster));
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      posterModal.hidden = true;
+    });
+    posterModal.addEventListener("click", e => {
+      if (e.target === posterModal) posterModal.hidden = true;
+    });
+    document.getElementById("prevPosterBtn").addEventListener("click", () => {
+      const prevIdx = (activeModalIndex - 1 + POSTERS.length) % POSTERS.length;
+      openModal(POSTERS[prevIdx].id);
+    });
+    document.getElementById("nextPosterBtn").addEventListener("click", () => {
+      const nextIdx = (activeModalIndex + 1) % POSTERS.length;
+      openModal(POSTERS[nextIdx].id);
+    });
+
+    renderGallery();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "My Anime Journey",
+  "description": "An interactive anime watchlist tracker, curated poster gallery, and studio showcase crafted by AirOn Creative & Tech.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
